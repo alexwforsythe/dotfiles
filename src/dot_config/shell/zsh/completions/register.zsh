@@ -55,7 +55,3 @@ fi
 # if [ -d "$HOMEBREW_PREFIX" ]; then
 #     source:file "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
 # fi
-
-# ngrok
-# @todo cache to file, change on upgrade (or just cache eval)
-# eval:if-cmd ngrok ngrok completion
