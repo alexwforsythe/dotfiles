@@ -1,0 +1,43 @@
+#!/usr/bin/env zsh
+# shellcheck shell=bash
+
+#
+# fpath
+#
+
+# Ensure fpath does not contain duplicates.
+typeset -gU fpath
+
+# This shell is loaded with the --no-rcs option, so we need to load the zshenv
+# manually.
+# shellcheck source=src/dot_zshenv
+source "$HOME/.zshenv"
+
+# shellcheck disable=1036
+fpath+=("$ZPLUGINDIR"/external-completions/functions(/N))
+
+# register.zsh depends on this var, which is set outside of zshenv.
+HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
+# shellcheck source=src/dot_config/shell/zsh/completions/register.zsh
+source "$XDG_CONFIG_HOME/shell/zsh/completions/register.zsh"
+
+# shellcheck disable=1036,2128,2206
+fpath=("$ZPLUGINDIR"/zsh-completions/src(/N) $fpath)
+
+#
+# Completions
+#
+
+# @todo update carapace to accept a custom compdump path and load compinit with
+# appropriate options
+
+# Use caching to make completion for commands such as dpkg and apt usable.
+zstyle ':completion::complete:*' use-cache on
+zstyle ':completion::complete:*' cache-path "$XDG_CONFIG_HOME/carapace/bridge/zsh/compcache"
+
+#
+# Debugging
+#
+
+# # shellcheck disable=SC2154
+# printf '%s\n' "${fpath[@]}" >"$XDG_CONFIG_HOME"/carapace/bridge/zsh/fpath.txt

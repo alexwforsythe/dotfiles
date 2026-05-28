@@ -7,6 +7,7 @@ tap tinted-theming/tinted
 brew bash-completion@2
 brew bat
 brew btop
+brew carapace
 brew chezmoi
 # Install GNU coreutils to get gls and gdircolors, which support colorization
 # from LS_COLORS (instead of bash's LSCOLORS).

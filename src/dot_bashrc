@@ -92,6 +92,12 @@ source:file "$XDG_DATA_HOME/bash-plugins/external-completions/git-completion.bas
 # gcloud
 source:file "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.bash.inc"
 
+# Activate carapace completions. Try native completions first, then zsh, then
+# fall back to bash completions. The zsh completions bridge is set up in the
+# special bridge/zsh/.zshrc.
+export CARAPACE_BRIDGES='carapace,zsh,bash'
+eval:if-cmd carapace carapace _carapace
+
 #
 # Plugins
 #
