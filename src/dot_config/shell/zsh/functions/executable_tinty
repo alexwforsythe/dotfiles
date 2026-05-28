@@ -9,14 +9,17 @@
 # shellcheck disable=2168
 local start_ms pre_run_file
 if iscmd fd; then
-    start_ms="@$(date +%s%3N)"
+    zmodload -a zsh/datetime
+    # shellcheck disable=2154
+    strftime -s start_ms %s%3. "$epochtime"
 else
     pre_run_file="$TINTY_DIR/artifacts/last_init_timestamp"
     touch -m "$pre_run_file"
 fi
 command tinty "$@"
 
-if [ "$1" = "apply" ] || [ "$1" = "init" ]; then
+case "$1" in
+apply | init)
     if [ -n "$start_ms" ]; then
         fd --max-depth=1 --type=x --extension=sh --changed-after="$start_ms" ".*" "$TINTY_DIR" \
             --threads=1 --exec source
@@ -24,4 +27,5 @@ if [ "$1" = "apply" ] || [ "$1" = "init" ]; then
         find "$TINTY_DIR" -maxdepth 1 -type f -name "*.sh" -newer "$pre_run_file" \
             -exec source {} \;
     fi
-fi
+    ;;
+esac
