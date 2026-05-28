@@ -70,6 +70,12 @@ alias dkBprA="docker builder prune --all"
 alias dkprA="docker container prune && docker image prune && docker volume prune"
 
 #
+# Misc
+#
+
+alias ncdu="ncdu --color=dark-bg"
+
+#
 # Helpers
 #
 

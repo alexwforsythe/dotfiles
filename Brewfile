@@ -32,7 +32,7 @@ brew MisterTea/et/et
 # https://thevaluable.dev/mysql-command-line-tool-mycli/
 brew mycli
 brew mysql@8.0
-# brew ncdu # @todo try & configure
+brew ncdu
 brew neovim
 # brew ngrok
 # brew plantuml
