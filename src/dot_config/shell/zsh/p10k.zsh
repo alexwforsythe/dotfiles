@@ -689,15 +689,6 @@
   # Custom icon.
   # typeset -g POWERLEVEL9K_NODE_VERSION_VISUAL_IDENTIFIER_EXPANSION='⭐'
 
-  ###################################[ fnm: node.js version ]###################################
-  # fnm color.
-  # @todo
-  #  - prompt integration (move from vendored p10k code into rc file)
-  typeset -g POWERLEVEL9K_FNM_FOREGROUND=0
-  typeset -g POWERLEVEL9K_FNM_BACKGROUND=5
-  # Custom icon.
-  # typeset -g POWERLEVEL9K_FNM_VISUAL_IDENTIFIER_EXPANSION='⭐'
-
   #######################[ go_version: go version (https://golang.org) ]########################
   # Go version color.
   typeset -g POWERLEVEL9K_GO_VERSION_FOREGROUND=2
