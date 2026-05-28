@@ -14,12 +14,6 @@
 #     compaudit | xargs chmod go-w
 #
 
-# @audit needed?
-# Load complist before compinit so the widget can be redefined by the completion
-# system.
-# https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Use-of-compinit
-zmodload -i zsh/complist
-
 #
 # homebrew
 #

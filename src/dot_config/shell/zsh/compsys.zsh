@@ -149,6 +149,11 @@ unsetopt completeinword
 # zsh-autocomplete menu anyway.
 setopt globcomplete
 
+# Load complist before compinit so the menu-select widget can be redefined by
+# the completion system.
+# https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Use-of-compinit
+zmodload -i zsh/complist
+
 # Override the match (ma) color to be more subtle--fg white, bg gray, bold--to
 # match our fzf theme.
 # @todo update based on new fzf theme
