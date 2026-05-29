@@ -94,6 +94,10 @@ typeset -gU cdpath fpath mailpath manpath path
 
 source:file "$XDG_CONFIG_HOME/shell/zsh/gen/load-plugins.zsh"
 
+# gcloud completions: this script will run compinit if it hasn't already been
+# run, so load this after plugins because we want full control over compinit.
+source:file "$XDG_DATA_HOME/mise/installs/gcloud/latest/completion.zsh.inc"
+
 #
 # Misc
 #

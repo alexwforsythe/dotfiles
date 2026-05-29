@@ -43,9 +43,3 @@ if [ -n "$HOMEBREW_PREFIX" ]; then
     fi
   done
 fi
-
-# gcloud
-# @audit loads compinit and doesn't even compdef _gcloud
-# if [ -d "$HOMEBREW_PREFIX" ]; then
-#     source:file "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc"
-# fi
