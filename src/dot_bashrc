@@ -122,7 +122,7 @@ fi
 # GNU ls (installed by brew as part of corutils on MacOS) uses LS_COLORS to
 # colorize output. Here's a good reference:
 # https://the.exa.website/docs/colour-themes
-run:if-cmd gdircolors eval "$(gdircolors)"
+eval:if-cmd gdircolors gdircolors
 
 #
 # Aliases
