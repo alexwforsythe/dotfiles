@@ -25,20 +25,19 @@
 #
 
 if [ -n "$HOMEBREW_PREFIX" ]; then
-  fpath+=("$HOMEBREW_PREFIX"/share/bash-completion/completions)
   # shellcheck disable=1036,2128,2206
   fpath=(
     "$HOMEBREW_PREFIX"/completions/zsh(/N)
     "$HOMEBREW_PREFIX"/share/zsh/site-functions(/N)
     /usr/share/zsh/site-functions(/N)
     $fpath
+    "$HOMEBREW_PREFIX"/share/bash-completion/completions
   )
 
   # The git completions installed by brew are worse than the default ones that
   # ship with zsh, so disable them via renaming.
   for f in _git git-completion.bash; do
     if [ -r "$HOMEBREW_PREFIX/share/zsh/site-functions/$f" ]; then
-      # @note -f isn't posix compliant, but it's supported by most shells
       mv -f "$HOMEBREW_PREFIX/share/zsh/site-functions/$f" "$HOMEBREW_PREFIX/share/zsh/site-functions/disabled_$f"
     fi
   done
