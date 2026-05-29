@@ -14,7 +14,7 @@
 #
 
 # Load env.sh and brew-shellenv first, which are required by profile.sh.
-_envrc="$XDG_CONFIG_HOME/shell/env.sh"
+_envrc="${XDG_CONFIG_HOME:-$HOME/.config}/shell/env.sh"
 # shellcheck source=src/dot_config/shell/env.sh
 if [ ! -r "$_envrc" ] || ! source "$_envrc"; then
     printf '[error] %s\n' "file not loaded: $_envrc" >&2
