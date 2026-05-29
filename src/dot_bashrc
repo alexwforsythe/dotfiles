@@ -68,13 +68,15 @@ if [[ -z ${debian_chroot:-} && -r /etc/debian_chroot ]]; then
 fi
 
 # Set a fancy prompt (non-color, unless we know we "want" color)
+xterm_prompt="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]"
 case "$TERM" in
 xterm-color* | xterm-256color* | tmux*)
     PS1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
-    ;&
+    PS1="$xterm_prompt$PS1"
+    ;;
 xterm* | rxvt*)
     # If this is an xterm set the title to user@host:dir
-    PS1="\[\e]0;${debian_chroot:+($debian_chroot)}\u@\h: \w\a\]$PS1"
+    PS1="$xterm_prompt"
     ;;
 *) PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ ' ;;
 esac
