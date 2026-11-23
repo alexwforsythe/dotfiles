@@ -56,6 +56,7 @@ brew zoxide
 # cask alt-tab
 cask bitwarden
 cask docker
+cask claude-code
 cask docker-desktop
 cask font-meslo-lg-nerd-font
 cask font-jetbrains-mono-nerd-font # for ligaturizer

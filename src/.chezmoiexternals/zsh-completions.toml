@@ -1,3 +1,9 @@
+# claude
+['.local/share/zsh-plugins/external-completions/functions/_claude']
+type = 'file'
+url = 'https://raw.githubusercontent.com/1160054/claude-code-zsh-completion/main/completions/_claude'
+refreshPeriod = '168h'
+
 # dbt
 ['.local/share/zsh-plugins/external-completions/functions/_dbt']
 type = 'file'

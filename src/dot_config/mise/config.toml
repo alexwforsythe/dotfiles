@@ -17,6 +17,9 @@ lua = "latest"
 lua-language-server = { version = "latest", depends = "lua" }
 luajit = { version = "latest", depends = "lua" }
 node = "lts"
+"npm:pyright" = "latest"
+"npm:typescript" = "6"
+"npm:typescript-language-server" = "latest"
 prettier = "latest"
 python = "3"
 ruby = "latest"
