@@ -1,0 +1,7 @@
+{
+  // Turns off the rules that prettier already enforces.
+  "extends": "markdownlint/style/prettier",
+  "MD033": {
+    "allowed_elements": ["br", "kbd"]
+  }
+}
