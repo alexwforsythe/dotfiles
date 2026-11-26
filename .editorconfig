@@ -1,2 +1,13 @@
+root = true
+
+# Files starting with an underscore, which here are zsh completion functions
 [[_]*]
+shell_variant = zsh
+
+# shfmt reads indentation from here. Pass it no flags, or it ignores this file.
+[{*.sh,*.bash,*.zsh,dot_z*,dot_bash*,executable_*,_*}]
+indent_style = space
+indent_size = 2
+
+[{*.zsh,dot_z*}]
 shell_variant = zsh
