@@ -1,0 +1,12 @@
+['.claude/skills']
+type = 'archive'
+url = 'https://github.com/mattpocock/skills/archive/main.tar.gz'
+exact = false
+stripComponents = 3
+refreshPeriod = '168h'
+include = [
+    '*/skills/engineering/domain-modeling/**',
+    '*/skills/engineering/grill-with-docs/**',
+    '*/skills/productivity/grill-me/**',
+    '*/skills/productivity/grilling/**',
+]
