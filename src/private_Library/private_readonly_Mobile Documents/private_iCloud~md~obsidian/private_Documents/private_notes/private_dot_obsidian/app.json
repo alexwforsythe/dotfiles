@@ -10,6 +10,9 @@
   "userIgnoreFilters": [
     "_config/",
     "_templates/",
-    "/_.*/"
-  ]
+    "/_.*/",
+    "node_modules/"
+  ],
+  "useTab": false,
+  "tabSize": 4
 }

@@ -1,8 +1,11 @@
 {
-  "accentColor": "#699cf5",
-  "cssTheme": "MyTheme",
+  "accentColor": "#6699cc",
+  "cssTheme": "Base16",
   "interfaceFontFamily": "",
   "monospaceFontFamily": "MesloLGS Nerd Font Ligatures",
   "showRibbon": false,
-  "showViewHeader": true
+  "showViewHeader": true,
+  "textFontFamily": "",
+  "enabledCssSnippets": [],
+  "translucency": false
 }

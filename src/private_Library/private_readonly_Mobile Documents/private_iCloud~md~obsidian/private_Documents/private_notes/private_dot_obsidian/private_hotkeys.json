@@ -1,23 +1,6 @@
 {
   "app:open-help": [],
   "workspace:edit-file-title": [],
-  "cycle-through-panes:focus-on-last-active-pane-reverse": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "Tab"
-    }
-  ],
-  "cycle-through-panes:focus-on-last-active-pane": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "Tab"
-    }
-  ],
   "workspace:next-tab": [
     {
       "modifiers": [
@@ -120,6 +103,23 @@
         "Mod"
       ],
       "key": "0"
+    }
+  ],
+  "cycle-through-panes:focus-on-last-active-pane": [
+    {
+      "modifiers": [
+        "Ctrl"
+      ],
+      "key": "Tab"
+    }
+  ],
+  "cycle-through-panes:focus-on-last-active-pane-reverse": [
+    {
+      "modifiers": [
+        "Ctrl",
+        "Shift"
+      ],
+      "key": "Tab"
     }
   ]
 }
