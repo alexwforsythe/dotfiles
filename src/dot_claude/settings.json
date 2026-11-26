@@ -1,7 +1,9 @@
 {
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "cleanupPeriodDays": 90,
   "syncClaudeAiSkills": false,
   "syncClaudeAiPlugins": false,
+  "model": "opusplan",
   "env": {
     "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
   },
