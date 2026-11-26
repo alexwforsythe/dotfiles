@@ -2,15 +2,10 @@
 
 ## Guidelines
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with
-project-specific instructions as needed.
+Behavioral guidelines to reduce common LLM coding mistakes.
 
 **Tradeoff:** These guidelines bias toward caution over speed. For trivial
 tasks, use judgment.
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer
-rewrites due to overcomplication, and clarifying questions come before
-implementation rather than after mistakes.
 
 ### 1. Think Before Coding
 
@@ -75,15 +70,19 @@ work") require constant clarification.
 
 ## Configuration
 
+### Hooks
+
+- Hooks format files changed with Edit/Write (with the repo's tools when it
+  configures them, otherwise with global defaults for new files only) and
+  lint/typecheck them when a turn ends. Don't hand-fix formatting. Hooks don't
+  see edits made through Bash (such as `sed -i`).
+
 ### Installed CLI tools
 
 Prefer these over the traditional equivalents:
 
-- `rg` instead of grep, `fd` instead of find
-- `sd` for simple find-and-replace in files (its syntax differs from sed)
 - `sed` and `stat` are shell functions that call GNU `gsed`/`gstat`: use
   `sed -i` (not `sed -i ''`) and GNU `stat` flags
-- `jq` for JSON and `yq` for YAML, `xz` for compression
 - `gh` is installed and authenticated. Ask before any write operation (creating
   or editing PRs and issues, pushing).
 
