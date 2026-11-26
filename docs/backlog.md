@@ -18,3 +18,8 @@ file, the problem, and the next step.
 - [ ] **Vendored vimrc.** `src/dot_vimrc` is a copy of amix/vimrc, so the new
       `vim.md` rules push Claude to rewrite vendored code. Decide whether to own
       or replace it.
+- [ ] **Remove the Dotbot config.** `install.conf.yaml` is an unused leftover
+      from before chezmoi. Check that the current dotfiles (chezmoi, `Brewfile`,
+      run scripts) do everything it lists, such as macOS defaults, iTerm2
+      prefs folder, Homebrew, and skhd/yabai services. Add whatever is missing
+      elsewhere, then delete the file and the Dotbot mentions in `CLAUDE.md`.
