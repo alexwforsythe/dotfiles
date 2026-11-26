@@ -14,111 +14,27 @@
   },
   "permissions": {
     "ask": [
-      "Edit"
+      "Edit",
+      "NotebookEdit",
+      "Write",
+      "Bash(gh pr create:*)",
+      "Bash(gh pr edit:*)",
+      "Bash(gh issue create:*)",
+      "Bash(docker run:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker compose:*)"
+    ],
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.local)",
+      "Read(**/.env.*.local)",
+      "Read(**/.env.production)",
+      "Read(~/.config/gh/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)"
     ],
     "defaultMode": "auto"
-  },
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "SessionEnd": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "StopFailure": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"/Users/alexforsythe/.config/iterm2/it2\" handle-agent-hook"
-          }
-        ]
-      }
-    ]
   },
   "enabledPlugins": {
     "claude-code-setup@claude-plugins-official": true,
@@ -143,14 +59,36 @@
       "denyRead": [
         "~/.ssh",
         "~/.aws",
-        "~/.config/gcloud"
+        "~/.config/gcloud",
+        "~/.gnupg",
+        "~/.netrc"
       ]
     },
-    "excludedCommands": [
-      "docker *",
-      "git push *",
-      "git pull *",
-      "git fetch *"
+    "excludedCommands": ["docker *", "git push *", "git pull *", "git fetch *"]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/format-on-edit.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME\"/.claude/hooks/verify-on-stop.sh",
+            "timeout": 120
+          }
+        ]
+      }
     ]
   },
   "showClearContextOnPlanAccept": true,
