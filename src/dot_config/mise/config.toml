@@ -17,6 +17,7 @@ lua = "latest"
 lua-language-server = { version = "latest", depends = "lua" }
 luajit = { version = "latest", depends = "lua" }
 node = "lts"
+"npm:markdownlint-cli2" = "latest"
 "npm:pyright" = "latest"
 "npm:typescript" = "6"
 "npm:typescript-language-server" = "latest"
