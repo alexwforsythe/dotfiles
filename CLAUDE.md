@@ -46,6 +46,14 @@ working bootstrap code or edit it.
   rules, hooks, skills, agents). Editing it changes behavior for every project,
   not just this one.
 
+## Global tool changes
+
+Commit each change to a global tool (Brewfile entries, mise tools, externals) on
+its own, and explain the reason in the commit message or in a comment next to
+the change. Skip the explanation when the reason is obvious (for example, a tool
+is no longer used) or when the commit only adds a new program with no related
+changes elsewhere in the repo.
+
 ## Shell architecture
 
 Shell configs are split so bash keeps a minimal but useful config alongside the
