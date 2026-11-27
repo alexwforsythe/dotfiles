@@ -14,22 +14,24 @@ brew chezmoi
 # from LS_COLORS (instead of bash's LSCOLORS).
 # https://github.com/sharkdp/vivid#on-macos
 brew coreutils # for prezto/gnu-utils
-# brew derailed/k9s/k9s
+brew MisterTea/et/et
 brew fd
 brew fzf
+brew gawk
 brew gh
 brew git
 brew git-delta
+brew gnu-sed
 brew gnu-tar
-brew gpg
+brew gnupg
+brew gping
 brew graphviz # for the PlantUML VSCode extension
 brew httpie
 brew imessage-exporter
 brew jq
-brew koekeishiya/formulae/yabai
+# brew derailed/k9s/k9s
 brew mas # for appstore commands
 brew mise
-brew MisterTea/et/et
 # https://thevaluable.dev/mysql-command-line-tool-mycli/
 brew mycli
 brew mysql
@@ -37,7 +39,6 @@ brew mysql-client
 brew ncdu
 brew neovim
 brew ollama
-# brew ngrok
 # brew plantuml
 # brew pre-commit
 brew rill
@@ -54,6 +55,7 @@ brew tree
 brew usage
 brew wget
 brew xz
+brew koekeishiya/formulae/yabai
 brew yq
 brew zoxide
 
@@ -70,7 +72,9 @@ cask inkscape
 cask iterm2
 cask maccy
 cask meetingbar
+cask microsoft-edge
 cask multitouch
+cask ngrok
 cask obsidian
 cask slack
 cask spotify
