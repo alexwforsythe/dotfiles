@@ -1,4 +1,4 @@
-#!/bin/env bash
+#!/usr/bin/env bash
 
 #
 # fzf
@@ -28,13 +28,13 @@
 
 # @todo start hidden, or maybe as default preview
 fzf_header_default="$(
-    printf '%s\n' \
-        'C-d: Dirs / C-f: Files / C-r: Reload / C-e: Exact' \
-        'C-k: Up / C-j: Down / Tab: Select / C-y: Copy / C-/: Preview'
+  printf '%s\n' \
+    'C-d: Dirs / C-f: Files / C-r: Reload / C-e: Exact' \
+    'C-k: Up / C-j: Down / Tab: Select / C-y: Copy / C-/: Preview'
 )"
 if iscmd column; then
-    delim=' / '
-    fzf_header_default="$(printf '%s\n' "$fzf_header_default" "$delim " | column -t -s "$delim")"
+  delim=' / '
+  fzf_header_default="$(printf '%s\n' "$fzf_header_default" "$delim " | column -t -s "$delim")"
 fi
 
 # Color theme
@@ -61,17 +61,17 @@ spinner:6"
 # @todo fill this out
 # fzf_syntax_guide="hello im syntax guide.\ndo not use single quotes in here!"
 fzf_syntax_guide=$(
-    printf '%s\n' \
-        'hello im syntax guide' \
-        'do not use single quotes here!'
+  printf '%s\n' \
+    'hello im syntax guide' \
+    'do not use single quotes here!'
 )
 
 # @todo move header stuff into preview too!
 #  - how to cycle through them?
 fzf_keybinds_guide=$(
-    printf '%s\n' \
-        'hello im bindings guide' \
-        'do not use single quotes here!'
+  printf '%s\n' \
+    'hello im bindings guide' \
+    'do not use single quotes here!'
 )
 
 #
@@ -80,26 +80,26 @@ fzf_keybinds_guide=$(
 
 # @todo add fdignore and common excludes for find
 if iscmd fd; then
-    header_lines_find=0
-    _cmd_find_base=(fd --full-path --strip-cwd-prefix --hidden --follow)
-    _cmd_find() {
-        case $1 in
-        f) echo "${_cmd_find_base[@]}" --type f "$2" ;;
-        d) echo "${_cmd_find_base[@]}" --type d "$2" ;;
-        *) echo "${_cmd_find_base[@]}" "$1" ;;
-        esac
-    }
+  header_lines_find=0
+  _cmd_find_base=(fd --full-path --strip-cwd-prefix --hidden --follow)
+  _cmd_find() {
+    case $1 in
+    f) echo "${_cmd_find_base[@]}" --type f "$2" ;;
+    d) echo "${_cmd_find_base[@]}" --type d "$2" ;;
+    *) echo "${_cmd_find_base[@]}" "$1" ;;
+    esac
+  }
 else
-    log:warn "command not found: fd"
-    header_lines_find=1
-    _cmd_find() {
-        local _cmd_find_base=(find "$1" \( -path './.git' -o -path './node_modules' \) -prune -false)
-        case $1 in
-        f) echo "${_cmd_find_base[@]}" -type f ;;
-        d) echo "${_cmd_find_base[@]}" -type d ;;
-        *) echo "${_cmd_find_base[@]}" ;;
-        esac
-    }
+  log:warn "command not found: fd"
+  header_lines_find=1
+  _cmd_find() {
+    local _cmd_find_base=(find "$1" \( -path './.git' -o -path './node_modules' \) -prune -false)
+    case $1 in
+    f) echo "${_cmd_find_base[@]}" -type f ;;
+    d) echo "${_cmd_find_base[@]}" -type d ;;
+    *) echo "${_cmd_find_base[@]}" ;;
+    esac
+  }
 fi
 
 _find() { eval "$(_cmd_find "$1")"; }
@@ -121,52 +121,52 @@ export FZF_ALT_C_COMMAND="$cmd_find_d"
 # Any args containing whitespace need to be wrapped in '' and then "" for array
 # expansion to detect the ''.
 opts_fzf_default=(
-    --ansi
-    --layout=reverse
-    --info=inline
-    --border=none
-    "--prompt='fzf> '"
-    # --marker="*"
-    # --color=16
-    --color="$fzf_theme"
+  --ansi
+  --layout=reverse
+  --info=inline
+  --border=none
+  "--prompt='fzf> '"
+  # --marker="*"
+  # --color=16
+  --color="$fzf_theme"
 )
 export FZF_DEFAULT_OPTS="${opts_fzf_default[*]}"
 
 opts_fzf_path=(
-    --header="'$fzf_header_default'"
-    --header-lines="$header_lines_find"
-    --bind 'backward-eof:close'
-    --bind 'ctrl-j:down'
-    --bind 'ctrl-k:up'
-    --bind 'space:toggle+down'
-    --bind 'tab:replace-query'
-    # --bind 'ctrl-space:jump'
-    --bind 'ctrl-s:toggle-sort'
-    --bind 'ctrl-/:toggle-preview'
-    "--bind 'ctrl-e:change-preview(echo \"$fzf_syntax_guide\")'"
-    # "--bind '?:execute(echo $fzf_header_default)'"
-    --bind 'ctrl-a:toggle-all'
-    # --bind "'ctrl-d:change-prompt(Directories> )+reload($(_cmd_find d '{q}'))'"
-    # --bind "'ctrl-f:change-prompt(Files> )+reload($(_cmd_find f '{q}'))'"
-    --bind "'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'" # @todo doesn't work
+  --header="'$fzf_header_default'"
+  --header-lines="$header_lines_find"
+  --bind 'backward-eof:close'
+  --bind 'ctrl-j:down'
+  --bind 'ctrl-k:up'
+  --bind 'space:toggle+down'
+  --bind 'tab:replace-query'
+  # --bind 'ctrl-space:jump'
+  --bind 'ctrl-s:toggle-sort'
+  --bind 'ctrl-/:toggle-preview'
+  "--bind 'ctrl-e:change-preview(echo \"$fzf_syntax_guide\")'"
+  # "--bind '?:execute(echo $fzf_header_default)'"
+  --bind 'ctrl-a:toggle-all'
+  # --bind "'ctrl-d:change-prompt(Directories> )+reload($(_cmd_find d '{q}'))'"
+  # --bind "'ctrl-f:change-prompt(Files> )+reload($(_cmd_find f '{q}'))'"
+  --bind "'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'" # @todo doesn't work
 )
 
 # zoxide: https://github.com/ajeetdsouza/zoxide?tab=readme-ov-file#environment-variables
 if iscmd tree; then
-    cmd_preview_dir="tree -C {} | head -200"
-    opts_preview_dir=("$cmd_preview_dir")
-    export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='tree -C {-1} | head -200'"
+  cmd_preview_dir="tree -C {} | head -200"
+  opts_preview_dir=("$cmd_preview_dir")
+  export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='tree -C {-1} | head -200'"
 else
-    log:warn "command not found: tree"
-    cmd_preview_dir="ls -lahF {} | head -200"
-    opts_preview_dir=("$cmd_preview_dir" --header-lines=1)
-    export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='ls -lahF {} | head -200' --header-lines=1"
+  log:warn "command not found: tree"
+  cmd_preview_dir="ls -lahF {} | head -200"
+  opts_preview_dir=("$cmd_preview_dir" --header-lines=1)
+  export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='ls -lahF {} | head -200' --header-lines=1"
 fi
 if iscmd bat; then
-    cmd_preview_file="bat --color=always --style=grid,header,header-filesize --line-range :500 {}"
+  cmd_preview_file="bat --color=always --style=grid,header,header-filesize --line-range :500 {}"
 else
-    log:warn "command not found: bat"
-    cmd_preview_file="cat -n {} | head -500"
+  log:warn "command not found: bat"
+  cmd_preview_file="cat -n {} | head -500"
 fi
 
 opts_preview_path=("[ -d {} ] && $cmd_preview_dir || $cmd_preview_file")
@@ -197,15 +197,15 @@ _fzf_compgen_dir() { _find d "$1"; }
 #  - The first argument to the function is the name of the command.
 #  - You should make sure to pass the rest of the arguments to fzf.
 _fzf_comprun() {
-    command=$1
-    shift
+  command=$1
+  shift
 
-    case "$command" in
-    cd) fzf --preview "${opts_preview_dir[@]}" "$@" ;;
-    export | unset) fzf --preview="eval 'echo \${}'" "$@" ;;
-    ssh) fzf --preview='dig {}' "$@" ;;
-    *) fzf --preview "${opts_preview_path[@]}" "$@" ;;
-    esac
+  case "$command" in
+  cd) fzf --preview "${opts_preview_dir[@]}" "$@" ;;
+  export | unset) fzf --preview="eval 'echo \${}'" "$@" ;;
+  ssh) fzf --preview='dig {}' "$@" ;;
+  *) fzf --preview "${opts_preview_path[@]}" "$@" ;;
+  esac
 }
 
 # @todo use forgit or custom completions?
@@ -217,40 +217,40 @@ _fzf_comprun() {
 # Custom fuzzy completion for git
 #  - e.g. git branch **<TAB>
 _fzf_complete_git() {
-    # echo "got cmd $1 and args $*"
-    case $1 in
-    # @todo is there a convenient way to also alias these or export them as
-    # methods for use with a launcher?
-    *git\ branch*)
-        shift
-        # @todo not automatically shared with bind commands
-        git_branch() {
-            git branch \
-                --sort=-committerdate \
-                --sort=-HEAD \
-                --color=always \
-                --format=$'%(HEAD) %(color:yellow)%(refname:short) %(color:green)(%(committerdate:relative))\t%(color:blue)%(subject)%(color:reset)' \
-                "$@" | column -t -s $'\t'
-        }
+  # echo "got cmd $1 and args $*"
+  case $1 in
+  # @todo is there a convenient way to also alias these or export them as
+  # methods for use with a launcher?
+  *git\ branch*)
+    shift
+    # @todo not automatically shared with bind commands
+    git_branch() {
+      git branch \
+        --sort=-committerdate \
+        --sort=-HEAD \
+        --color=always \
+        --format=$'%(HEAD) %(color:yellow)%(refname:short) %(color:green)(%(committerdate:relative))\t%(color:blue)%(subject)%(color:reset)' \
+        "$@" | column -t -s $'\t'
+    }
 
-        # _fzf_complete -- "$@" < <(git_branch "$@")
-        git_branch "$@" | _fzf_complete \
-            --prompt='Branches> ' \
-            --tiebreak=begin \
-            --no-hscroll \
-            --color hl:underline,hl+:underline \
-            --bind 'ctrl-/:change-preview-window(down,70%|hidden|)' \
-            --bind "ctrl-o:execute-silent: git_branch {}" \
-            --bind "alt-a:change-prompt(All branches> )+reload:git_branch -a" \
-            --preview-window down,border-top,40% \
-            --preview "git log \
+    # _fzf_complete -- "$@" < <(git_branch "$@")
+    git_branch "$@" | _fzf_complete \
+      --prompt='Branches> ' \
+      --tiebreak=begin \
+      --no-hscroll \
+      --color hl:underline,hl+:underline \
+      --bind 'ctrl-/:change-preview-window(down,70%|hidden|)' \
+      --bind "ctrl-o:execute-silent: git_branch {}" \
+      --bind "alt-a:change-prompt(All branches> )+reload:git_branch -a" \
+      --preview-window down,border-top,40% \
+      --preview "git log \
                 --oneline \
                 --topo-order \
                 --color=always \
                 --pretty='format:%C(auto)%cd %h%d %s' \
                 \$(echo {} | sed 's/^..//' | cut -d ' ' -f 1)" \
-            -- "$@"
-        ;;
-    *) echo "no matches" ;;
-    esac
+      -- "$@"
+    ;;
+  *) echo "no matches" ;;
+  esac
 }
