@@ -1,5 +1,3 @@
-# @todo this file needs to be linked from dotfiles, or env var to set path to
-# xdg_config_home!
 shell = "zsh -c '{}'"
 default-scheme = 'base16-tomorrow-night-eighties'
 preferred-schemes = [
@@ -12,13 +10,13 @@ preferred-schemes = [
 name = 'tinted-shell'
 path = 'https://github.com/tinted-theming/tinted-shell'
 themes-dir = 'scripts'
-hook = 'source %f'
+hook = 'source "$TINTY_THEME_FILE_PATH"'
 supported-systems = ['base16', 'base24']
 
 [[items]]
 path = 'https://github.com/tinted-theming/tinted-delta'
 name = 'tinted-delta'
-themes-dir = "configs"
+themes-dir = 'configs'
 supported-systems = ['base16', 'base24']
 
 [[items]]
@@ -31,9 +29,18 @@ supported-systems = ['base16']
 path = 'https://github.com/tinted-theming/tinted-fzf'
 name = 'tinted-fzf'
 themes-dir = 'sh'
-hook = 'source $XDG_CONFIG_HOME/shell/fzf.sh'
+hook = 'source "$XDG_CONFIG_HOME/shell/fzf.sh"'
 
-# @todo add hook for pulling btop theme from github
+[[items]]
+path = 'https://git.sr.ht/~blueingreen/base16-btop'
+name = 'base16-btop'
+themes-dir = 'colors'
+# @todo fix this hook:
+#  - zsh -c runs BSD sed, where -i takes a backup suffix argument
+#  - $TINTY_THEME_FILE_PATH doesn't expand inside the single quotes
+#  - the path contains /, which breaks the s/// delimiter
+#  - rewriting btop.conf shows up as drift in chezmoi diff
+hook = "sed -i 's/^color_theme = .*/color_theme = \"$TINTY_THEME_FILE_PATH\"/' $XDG_CONFIG_HOME/btop/btop.conf"
 
 # @audit still needed with tinted-shell?
 [[items]]

@@ -1,0 +1,13 @@
+#!/usr/bin/env sh
+
+#
+# sync.sh: runs tinty sync whenever config.toml changes.
+#
+# https://github.com/tinted-theming/tinty?tab=readme-ov-file#basic-usage
+#
+
+# config.toml hash: {{ include "dot_config/tinted-theming/tinty/config.toml" | sha256sum }}
+
+if hash tinty >/dev/null 2>&1; then
+    tinty sync
+fi
