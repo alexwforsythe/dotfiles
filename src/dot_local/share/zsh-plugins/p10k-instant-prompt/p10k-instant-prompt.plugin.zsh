@@ -13,14 +13,6 @@
 # https://github.com/romkatv/powerlevel10k#how-do-i-configure-instant-prompt
 #
 
-# Activate direnv before instant prompt for compatibility, if a .env* file is
-# present:
-# https://github.com/romkatv/powerlevel10k/blob/master/README.md#how-do-i-initialize-direnv-when-using-instant-prompt
-# shellcheck disable=2144,2157
-if iscmd direnv && [[ -n .env*(#q-.N) ]]; then
-  direnv export zsh
-fi
-
 # powerlevel10k already handles zcompiling this file, so don't add it directly
 # to plugins.zsh.
 source:file $XDG_CACHE_HOME/p10k-instant-prompt-${(%):-%n}.zsh

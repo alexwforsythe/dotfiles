@@ -15,7 +15,6 @@ brew chezmoi
 # https://github.com/sharkdp/vivid#on-macos
 brew coreutils # for prezto/gnu-utils
 # brew derailed/k9s/k9s
-brew direnv
 brew fd
 brew fzf
 brew gh
