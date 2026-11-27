@@ -29,7 +29,7 @@ bindkey '^[f' vi-forward-word
 # https://github.com/rothgar/mastering-zsh/blob/master/docs/helpers/aliases.md#automatically-expand-aliases
 #
 
-# Expand aliases.
+# Expand aliases when executing commands so they show up in history.
 setopt aliases
 
 # Space inserts a normal space.
@@ -54,20 +54,28 @@ bindkey -M viins '^ ' glob-alias
 #  - down-line-or-history: cycle to next history line (like normal zsh)
 #
 # @todo
-#  - [ ] don't insert ; after select items
-#  - [ ] history menu doesn't open for ls
+#  - [ ] history menu doesn't open for ls, rm, mv, etc., if there's a space
+#    after the command
 #
 
 # history-substring-search
-# @note replaced by fzf
+# Unused because we use zsh-autocomplete, which has the same functionality.
+# Also, ^r conflicts with our fzf keybinds.
 # bindkey '^r' history-substring-search-up
 # bindkey '^s' history-substring-search-down
 
-# zsh-autocomplete history menu
-bindkey "$key_info[Up]" up-line-or-search
-bindkey "$key_info[Down]" down-line-or-select
-bindkey '^k' up-line-or-search
-bindkey '^j' down-line-or-select
+if (( $+functions[.autocomplete__main] )); then
+    # zsh-autocomplete history menu
+    bindkey "$key_info[Up]" up-line-or-search
+    bindkey "$key_info[Down]" down-line-or-select
+    bindkey '^k' up-line-or-search
+    bindkey '^j' down-line-or-select
+else
+    bindkey "$key_info[Up]" up-line-or-history
+    bindkey "$key_info[Down]" down-line-or-history
+    bindkey '^k' up-line-or-history
+    bindkey '^j' down-line-or-history
+fi
 
 #
 # Completion
@@ -107,7 +115,7 @@ bindkey '^I' menu-select-fixed
 bindkey "$key_info[BackTab]" menu-select-fixed
 bindkey '^n' menu-select-fixed
 bindkey '^p' menu-select-fixed
-# @note handled by zsh-autocomplete history menu widgets (above)
+# Disabled: handled by zsh-autocomplete history menu widgets (above)
 # bindkey '^j' menu-select-fixed
 # bindkey '^k' menu-select-fixed
 
@@ -126,6 +134,8 @@ bindkey -M menuselect '^u' backward-word
 bindkey -M menuselect '^n' vi-forward-blank-word
 bindkey -M menuselect '^p' vi-backward-blank-word
 # Ctrl+j/k cycle the cursor in the completion menu.
+# @todo in zsh-autocomplete history menu, vicmd k works, but j inserts selection
+# and l does what j should (go down in menu)
 bindkey -M menuselect '^j' menu-complete
 bindkey -M menuselect '^k' reverse-menu-complete
 # Ctrl+l inserts the selected completion and, in case of directories, opens the
@@ -141,13 +151,19 @@ bindkey -M menuselect '^ ' accept-and-hold
 # string that matches.
 bindkey -M menuselect '^e' insert-unambiguous-or-complete
 
-# Directional navigation in completion menus (like arrow keys). Useful for
-# non-list completion menus, especially when using column sort (default).
-# @note using menu-complete instead (above)
+# Directional navigation in completion menus (like arrow keys).
+#  - Disabled: we're using menu-complete instead (above)
+#  - Useful for non-list completion menus, especially when using column sort
+#    (default)
 # https://thevaluable.dev/zsh-install-configure-mouseless
 # bindkey -M menuselect '^h' backward-char
-# bindkey -M menuselect '^j' down-line-or-select
-# bindkey -M menuselect '^k' up-line-or-search
+# if (( $+functions[.autocomplete__main] )); then
+#     bindkey -M menuselect '^j' down-line-or-select
+#     bindkey -M menuselect '^k' up-line-or-search
+# else
+#     bindkey -M menuselect '^j' down-line-or-history
+#     bindkey -M menuselect '^k' up-line-or-history
+# fi
 # bindkey -M menuselect '^l' forward-char
 
 #
