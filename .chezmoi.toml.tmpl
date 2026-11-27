@@ -37,3 +37,10 @@ args = [
     "-c",
     "cp {{ "{{" }} .Target {{ "}}" }} {{ "{{" }} .Target {{ "}}" }}.base && code --reuse-window --wait --merge {{ "{{" }} .Destination {{ "}}" }} {{ "{{" }} .Target {{ "}}" }} {{ "{{" }} .Target {{ "}}" }}.base {{ "{{" }} .Source {{ "}}" }}",
 ]
+
+# Cache GitHub API responses (including the gitHub* template functions) for
+# longer than the 1m default. chezmoi re-renders templates on every command, so
+# a gitHubLatestRelease lookup in an external can hit the API rate limit. No
+# template uses these functions yet (see the @todo in zsh-plugins.toml).
+[gitHub]
+refreshPeriod = "10m"
