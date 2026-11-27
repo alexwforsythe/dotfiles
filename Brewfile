@@ -57,7 +57,6 @@ brew zoxide
 # Apps: brew install --cask
 # cask alt-tab
 cask bitwarden
-cask docker
 cask claude-code
 cask docker-desktop
 cask font-meslo-lg-nerd-font
