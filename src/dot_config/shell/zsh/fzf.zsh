@@ -14,5 +14,5 @@ if [ -z "$FZF_DIR" ] || ! iscmd fzf; then
 fi
 
 source:file $XDG_CONFIG_HOME/shell/fzf.sh
-source:file $FZF_DIR/shell/completion.zsh
+# source:file $FZF_DIR/shell/completion.zsh
 source:file $FZF_DIR/shell/key-bindings.zsh
