@@ -37,6 +37,7 @@ brew mysql
 brew mysql-client
 brew ncdu
 brew neovim
+brew ollama
 # brew ngrok
 # brew plantuml
 # brew pre-commit
