@@ -7,7 +7,7 @@ alias sfuncs="functions | bat -l=zsh"
 # Jump to recent directories.
 alias jr=cdr
 
-if ((${+aliases[run-help]})); then
+if ((${+aliases['run-help']})); then
     unalias run-help
 fi
 help() {
