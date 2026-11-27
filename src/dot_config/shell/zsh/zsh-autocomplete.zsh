@@ -5,7 +5,7 @@
 # zsh-autocomplete.zsh: configures zsh-autocomplete and should be loaded before
 # the plugin
 #
-# https://github.com/marlonrichert/zsh-autocomplete/blob/main/.zshrc
+# https://github.com/marlonrichert/zsh-autocomplete#configuration
 #
 
 # zsh-autocomplete styles
@@ -28,7 +28,7 @@ else
 fi
 
 # Wait this many seconds for typing to stop, before showing completions:
-zstyle ':autocomplete:*' delay 0.3 # seconds (float)
+zstyle ':autocomplete:*' delay 0.1 # seconds (float)
 
 # Waits at most this many seconds for completion to finish:
 zstyle ':autocomplete:*' timeout 2.0 # seconds (float)
@@ -45,16 +45,23 @@ zstyle ':autocomplete:*' ignored-input '..##'
 # zstyle ':autocomplete:*' add-space \
 #     executables aliases functions builtins reserved-words commands
 
+# Add a semicolon to each history line to allow adding another line with
+# Ctrl+Space.
+zstyle ':autocomplete:*' add-semicolon yes
+
 # Make any completion widget first insert the longest sequence of characters
 # that will complete to all completions shown, if any, before inserting actual
 # completions.
-zstyle ':autocomplete:*' insert-unambiguous yes
+#
+# @note The complete/history/menu-search styles below seem to have no effect, so
+# this is all or nothing. Disabled for better zoxide completions.
+zstyle ':autocomplete:*' insert-unambiguous no
 # all tab widgets
-zstyle ':autocomplete:*complete*:*' insert-unambiguous yes
+zstyle ':autocomplete:*complete*:*' insert-unambiguous no
 # all history widgets
-zstyle ':autocomplete:*history*:*' insert-unambiguous yes
+zstyle ':autocomplete:*history*:*' insert-unambiguous no
 # ^S
-zstyle ':autocomplete:menu-search:*' insert-unambiguous yes
+zstyle ':autocomplete:menu-search:*' insert-unambiguous no
 # When using the above, if you want each widget to first try to insert only the
 # longest prefix that will complete to all completions shown, if any, then add
 # the following:
@@ -64,13 +71,10 @@ zstyle ':autocomplete:menu-search:*' insert-unambiguous yes
 
 # You can customize the way the common substring is presented. The following
 # sets the presentation to the default:
-# @audit what does this do, can't see it
+# @note Seems to have no effect.
 # builtin zstyle ':autocomplete:*:unambiguous' format \
 #     $'%{\e[0;2m%}%Bcommon substring:%b %0F%11K%d%f%k'
 
 # This will make zsh-autocomplete behave as if you pressed ctrl+r at the start
 # of each new command line:
 # zstyle ':autocomplete:*' default-context history-incremental-search-backward
-
-# @todo rename this file, and source zsh-autocomplete here and the replace the
-# plugin with this script (like prezto wrappers)
