@@ -49,6 +49,9 @@ brew tinted-theming/tinted/tinty
 brew tlrc
 brew tmux
 brew tree
+# @audit is this needed for mise completions?
+# @todo check that mise completions are wired up correctly
+brew usage
 brew wget
 brew xz
 brew yq
