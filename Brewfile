@@ -4,6 +4,7 @@ tap rilldata/tap
 tap tinted-theming/tinted
 
 # Brews: brew install
+brew bash
 brew bash-completion@2
 brew bat
 brew btop
