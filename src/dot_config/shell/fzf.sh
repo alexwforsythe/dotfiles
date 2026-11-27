@@ -133,35 +133,47 @@ opts_fzf_default=(
 export FZF_DEFAULT_OPTS="${opts_fzf_default[*]}"
 
 opts_fzf_path=(
-  --header="'$fzf_header_default'"
+  # --header="'$fzf_header_default'"
   --header-lines="$header_lines_find"
-  --bind 'backward-eof:close'
-  --bind 'ctrl-j:down'
-  --bind 'ctrl-k:up'
-  --bind 'space:toggle+down'
-  --bind 'tab:replace-query'
-  # --bind 'ctrl-space:jump'
-  --bind 'ctrl-s:toggle-sort'
-  --bind 'ctrl-/:toggle-preview'
-  "--bind 'ctrl-e:change-preview(echo \"$fzf_syntax_guide\")'"
+  --bind=backward-eof:close
+  --bind=ctrl-j:down
+  --bind=ctrl-k:up
+  --bind=space:toggle+down
+  --bind=tab:replace-query
+  # --bind=ctrl-space:jump
+  --bind=ctrl-s:toggle-sort
+  --bind=ctrl-/:toggle-preview
+  # "--bind 'ctrl-e:change-preview(echo \"$fzf_syntax_guide\")'"
   # "--bind '?:execute(echo $fzf_header_default)'"
-  --bind 'ctrl-a:toggle-all'
+  --bind=ctrl-a:toggle-all
   # --bind "'ctrl-d:change-prompt(Directories> )+reload($(_cmd_find d '{q}'))'"
   # --bind "'ctrl-f:change-prompt(Files> )+reload($(_cmd_find f '{q}'))'"
-  --bind "'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'" # @todo doesn't work
+  # --bind="'ctrl-y:execute-silent(echo -n {2..} | pbcopy)+abort'" # @todo doesn't work
+)
+opts_fzf_zoxide=(
+  "${opts_fzf_default[@]}"
+  "${opts_fzf_path[@]}"
+  # "--delimiter='\t'"
+  # "--with-nth=1"
 )
 
 # zoxide: https://github.com/ajeetdsouza/zoxide?tab=readme-ov-file#environment-variables
 if iscmd tree; then
   cmd_preview_dir="tree -C {} | head -200"
   opts_preview_dir=("$cmd_preview_dir")
-  export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='tree -C {-1} | head -200'"
+  opts_fzf_zoxide+=("--preview='tree -C -d {2} | head -200'")
+  # opts_fzf_zoxide+=("--preview='p={2}; tree -C -d \${p:-{1}} | head -200'")
 else
   log:warn "command not found: tree"
   cmd_preview_dir="ls -lahF {} | head -200"
   opts_preview_dir=("$cmd_preview_dir" --header-lines=1)
-  export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS ${opts_fzf_path[*]} --preview='ls -lahF {} | head -200' --header-lines=1"
+  opts_fzf_zoxide+=(
+    "--preview='ls -ad {2}/*/ | head -200'"
+    # "--preview='p={2}; ls -ad \${p:-{1}}/*/ | head -200'"
+    # "--header-lines=1"
+  )
 fi
+export _ZO_FZF_OPTS="${opts_fzf_zoxide[*]}"
 if iscmd bat; then
   cmd_preview_file="bat --color=always --style=grid,header,header-filesize --line-range :500 {}"
 else
