@@ -163,6 +163,16 @@ fi
 
 # Compile completions dump and plugins.
 
+# @todo maybe dump first? otherwise we have to wait 20h and do it on shell
+# startup. requires fpath to be exactly the same as interactive shell, which
+# requires loading plugins, which depends on this file...
+#
+# @note Current steps for flushing completions dump and recompiling (necessary
+# after adding/updating completions):
+#   1. rm ~/.cache/zsh/compdump*
+#   2. restart shell twice (to trigger completions dump)
+#   3. chap ~/.config/shell/zsh/build.zsh (to recompile dump)
+#
 # Recompile zsh completions dump.
 #  - -p: required to create/add new functions to the digest
 #  - -U: suppress alias expansion

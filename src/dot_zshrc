@@ -47,7 +47,7 @@ unset _brew_shellenv _profile
 #
 # Options
 #
-#  - Should be set after loading plugins to avoid being overridden
+#  - Should be set after loading plugins to avoid being overridden @audit
 #  - Reference: https://zsh.sourceforge.io/Doc/Release/Options.html
 #  - Examples
 #    - https://github.com/willghatch/zsh-saneopt/tree/master

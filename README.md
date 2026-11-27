@@ -128,6 +128,8 @@ Manual steps (for now):
   - iTerm2
     - [ ] Set the config directory to `$HOME/.iterm2`
     - [ ] @todo iTerm2 overwrites entire file breaking symlink
+  - brew
+    - `brew completions link` (maybe)
 
 Install terminal profiles for italics support (optional):
 

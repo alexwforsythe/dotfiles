@@ -14,9 +14,6 @@
 # https://zsh.sourceforge.io/Doc/Release/Options.html
 unsetopt globalrcs
 
-# @todo only export with EXPORT
-# unsetopt globalexport
-
 # Load shared shell environment.
 if [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/shell/env.sh" ]; then
   # shellcheck source=src/dot_config/shell/env.sh
@@ -24,7 +21,7 @@ if [ -r "${XDG_CONFIG_HOME:-$HOME/.config}/shell/env.sh" ]; then
 fi
 
 # Some plugins check this instead of $HOME
-export ZDOTDIR="$HOME"
+export ZDOTDIR="$HOME" # @todo maybe change this to ~/.config/shell/zsh
 export ZPLUGINDIR="$XDG_DATA_HOME/zsh-plugins"
 
 # This is the default path used by zsh-autocomplete. Don't name it ZSH_COMPDUMP

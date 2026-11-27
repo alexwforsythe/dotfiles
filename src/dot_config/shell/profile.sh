@@ -59,3 +59,6 @@ run:if-cmd bat export MANPAGER="sh -c 'sed -u -e \"s/\\x1B\[[0-9;]*m//g; s/.\\x0
 if [ -n "$HOMEBREW_PREFIX" ]; then
   export FZF_DIR="$HOMEBREW_PREFIX/opt/fzf"
 fi
+
+# @audit maybe need once script to enable mise java_home compatibility on macos:
+# https://mise.jdx.dev/lang/java.html#macos-java-home-integration

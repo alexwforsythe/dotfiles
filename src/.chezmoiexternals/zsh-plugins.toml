@@ -70,6 +70,7 @@ exclude = ['**/.*', '*/test']
 type = 'archive'
 # Pin to latest release to fix a bug where the completion menu eats a previous
 # output line on every render.
+# @todo try @latest instead of a hard-coded version
 url = 'https://github.com/marlonrichert/zsh-autocomplete/archive/refs/tags/25.03.19.tar.gz'
 exact = true
 stripComponents = 1

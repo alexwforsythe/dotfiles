@@ -10,7 +10,7 @@
 # @todo I needed to run these commands to fix zcompinit security issues from
 # docker completions:
 #
-#     compaudit | xargs chown -R $(whoami)
+#     compaudit | xargs chown -R "${(%):-%n}" # username
 #     compaudit | xargs chmod go-w
 #
 
@@ -24,6 +24,11 @@
 #    one isn't defined in zsh/site-functions)
 #
 
+# @todo these will be prepended after functions/, putting them at a higher
+# priority which we don't want
+#  - rename file to completions.zsh in shell/zsh
+#  - move completion funcs back to shell/zsh/completions
+#  - manually add completions to fpath in this file
 if [ -n "$HOMEBREW_PREFIX" ]; then
   # shellcheck disable=1036,2128,2206
   fpath=(

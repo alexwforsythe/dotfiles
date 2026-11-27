@@ -83,7 +83,7 @@
     # google_app_cred        # google application credentials (https://cloud.google.com/docs/authentication/production)
     context   # user@hostname
     vim_shell # vim shell indicator (:sh)
-    # @note disabled because we're using cursor animation instead.
+    # Disabled because we're using cursor animation instead.
     # vi_mode                # vi mode (you don't need this if you've enabled prompt_char)
     vpn_ip # virtual private network indicator
     # load                   # CPU load

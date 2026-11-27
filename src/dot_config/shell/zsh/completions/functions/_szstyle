@@ -1,3 +1,5 @@
 #compdef szstyle
 
+# @todo flags can't be passed to the completer, need to find a workaround for
+# all these funcs
 _zstyle -L

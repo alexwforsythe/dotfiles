@@ -29,3 +29,7 @@ Print every file that zsh sources:
 ```sh
 zsh -i --sourcetrace -c exit
 ```
+
+## Completions
+
+- <https://github.com/zsh-users/zsh-completions/blob/master/zsh-completions-howto.org>

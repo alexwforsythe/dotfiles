@@ -96,6 +96,9 @@ zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters
 zstyle ':completion:*:*:cd:*' tag-order local-directories directory-stack path-directories
 # zstyle ':completion:*:-tilde-:*' group-order 'named-directories' 'path-directories' 'users' 'expand'
 zstyle ':completion:*' squeeze-slashes true
+# Disabled: great for interactive directory traversal, but disables list-colors
+# because of how it's implemented in zsh.
+# zstyle ':completion:*' file-list all
 
 # History
 zstyle ':completion:*:history-words' stop yes
@@ -154,6 +157,7 @@ unsetopt completeinword
 # zsh-autocomplete menu anyway.
 setopt globcomplete
 
+# @todo this is after compinit... maybe move to register.zsh
 # Load complist before compinit so the menu-select widget can be redefined by
 # the completion system.
 # https://zsh.sourceforge.io/Doc/Release/Completion-System.html#Use-of-compinit
@@ -194,6 +198,7 @@ zstyle ':completion:*' matcher-list '' 'm:{[:lower:]-}={[:upper:]_}' '+r:|?=**'
 # time the function loads. This is only used by the official git zsh completions
 # (git-completion.zsh), not the one that ships with zsh.
 zstyle ':completion:*:*:git:*' script $XDG_DATA_HOME/bash-plugins/external-completions/git-completion.bash
+# @todo adjust tag/group order of different git commands, e.g. gco
 
 # fzf: use generic completions because it doesn't ship with any
 compdef _gnu_generic fzf
@@ -205,8 +210,8 @@ compdef _gnu_generic fzf
 zstyle ':completion:*' list-separator 
 
 _tagfmt() {
-  # @note We use normal printf escape sequences to avoid the "do you wish to see
-  # all possibilities" prompt:
+  # We use normal printf escape sequences to avoid the "do you wish to see all
+  # possibilities" prompt:
   # https://github.com/marlonrichert/zsh-autocomplete/issues/654
   r_pprint ${3:-8} bold "${2:-󰌕} ${5:-%d}${${4:+ $4}:-}"
   zstyle ":completion:*${1:+:$1}" format $REPLY
@@ -249,7 +254,7 @@ _tagfmt keymaps  # 󰌓 󰌌
 _tagfmt libraries  # 󱉟
 _tagfmt 'ls:*:argument-rest' 
 _tagfmt 'manuals.*'  #  
-_tagfmt messages 󰍢 purple #  
+_tagfmt messages 󰍢 purple #   @todo color not working
 _tagfmt modules  #  
 _tagfmt named-directories 󰲂
 _tagfmt names 󰌕

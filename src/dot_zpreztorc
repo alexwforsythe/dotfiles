@@ -54,7 +54,6 @@ zstyle ':prezto:module:editor' ps-context 'yes'
 #
 
 # Ignore submodules when they are 'dirty', 'untracked', 'all', or 'none'.
-# @audit do we want this? supposed to speed up git status
 zstyle ':prezto:module:git:status:ignore' submodules 'all'
 
 #

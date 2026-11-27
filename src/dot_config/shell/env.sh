@@ -40,7 +40,6 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 # Readline config:
 # https://www.gnu.org/software/bash/manual/html_node/Readline-Init-File.html
-# @todo maybe link to ~/.inputrc
 export INPUTRC="$HOME/.inputrc"
 
 #

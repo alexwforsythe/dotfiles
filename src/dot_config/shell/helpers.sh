@@ -112,6 +112,7 @@ path-append() {
     fi
 }
 
+# @audit seems to add up in zprof
 source:file() {
     if [ ! -r "$1" ]; then
         log:warn "file not found: $1"

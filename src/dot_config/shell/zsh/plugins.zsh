@@ -86,7 +86,8 @@ plugins=(
     $zsh_cfg/functions
     $shell_cfg/aliases.sh
     $zsh_cfg/aliases.zsh
-    $shell_cfg/workrc.sh
+    # @todo uncomment and make it fail silently when workrc.sh doesn't exist
+    # $shell_cfg/workrc.sh
 
     # Initialize commands like mise, zoxide, etc. This could be a bit slow, so
     # load them last.
