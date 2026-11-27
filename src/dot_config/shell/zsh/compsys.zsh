@@ -31,7 +31,7 @@ setopt pathdirs
 # Automatically list choices on ambiguous completion.
 # setopt autolist
 # If completed parameter is a directory, add a trailing slash.
-setopt autoparamslash
+# setopt autoparamslash
 # Needed for file modification glob modifiers with compinit.
 setopt extendedglob
 # Do not autoselect the first completion entry.
@@ -61,6 +61,10 @@ zstyle ':completion:*:default' list-prompt '%S%M matches%s'
 zstyle ':completion::complete:*' use-cache on
 zstyle ':completion::complete:*' cache-path $ZCOMPCACHE
 
+# Group matches under their descriptions.
+# @audit how to hide empty groups?
+zstyle ':completion:*' group-name ''
+
 # Group matches and describe.
 zstyle ':completion:*:matches' group 'yes'
 zstyle ':completion:*:options' description 'yes'
@@ -68,7 +72,7 @@ zstyle ':completion:*:options' auto-description '%d'
 zstyle ':completion:*' verbose yes
 
 # Fuzzy match mistyped completions.
-# zstyle ':completion:*' completer _complete _match _approximate
+zstyle ':completion:*' completer _complete _match _approximate
 zstyle ':completion:*:match:*' original only
 zstyle ':completion:*:approximate:*' max-errors 1 numeric
 
@@ -88,7 +92,8 @@ zstyle ':completion:*:functions' ignored-patterns '_*' 'pre(cmd|exec)' '*.*' '*:
 zstyle ':completion:*:*:-subscript-:*' tag-order indexes parameters
 
 # Directories
-# zstyle ':completion:*:*:cd:*' tag-order local-directories directory-stack path-directories
+# Enable directory stack completion with -, +, and ~- prefixes.
+zstyle ':completion:*:*:cd:*' tag-order local-directories directory-stack path-directories
 # zstyle ':completion:*:-tilde-:*' group-order 'named-directories' 'path-directories' 'users' 'expand'
 zstyle ':completion:*' squeeze-slashes true
 
@@ -169,10 +174,29 @@ zstyle ':completion:*:git*:*' menu select=2
 # @audit auto-select first item?
 setopt menucomplete
 
+# Fall back to smart case and then fuzzy matching.
+# @todo compare all these and pick an appropriate default
+zstyle ':completion:*' matcher-list '' 'm:{[:lower:]-}={[:upper:]_}' '+r:|?=**'
+# zstyle ':completion:*:*' matcher-list '' 'm:{[:lower:]-}={[:upper:]_}' '+r:|?=**'
+# zstyle ':completion:*' matcher-list \
+#   '' \
+#   'm:{a-zA-Z}={A-Za-z}' \
+#   'r:|[._-]=* r:|=*' \
+#   'l:|=* r:|=* r:|[^[:alnum:]]=*'
+
+#
+# Commands
+#
+
+# git
+
 # Point _git to git-completion.bash so it doesn't have to search for it every
 # time the function loads. This is only used by the official git zsh completions
 # (git-completion.zsh), not the one that ships with zsh.
 zstyle ':completion:*:*:git:*' script $XDG_DATA_HOME/bash-plugins/external-completions/git-completion.bash
+
+# fzf: use generic completions because it doesn't ship with any
+compdef _gnu_generic fzf
 
 #
 # Formats
