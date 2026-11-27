@@ -76,6 +76,9 @@ work") require constant clarification.
   configures them, otherwise with global defaults for new files only) and
   lint/typecheck them when a turn ends. Don't hand-fix formatting. Hooks don't
   see edits made through Bash (such as `sed -i`).
+- Before committing a file edited with Edit/Write, check `git diff` for
+  formatter reflow of lines you didn't change. If there is any, redo the edit
+  with Bash (hooks don't see it) or restore the unrelated hunks.
 
 ### Installed CLI tools
 
@@ -85,6 +88,13 @@ Prefer these over the traditional equivalents:
   `sed -i` (not `sed -i ''`) and GNU `stat` flags
 - `gh` is installed and authenticated. Ask before any write operation (creating
   or editing PRs and issues, pushing).
+- zsh has `noclobber` and `cp` aliased to an interactive `gcp`: in Bash use `>|`
+  and `command cp -f`, or use the Write tool, and check that an overwrite took
+  effect.
+- `git add -p` is unavailable. To stage part of a file, split `git diff -U0` and
+  run `git apply --cached --unidiff-zero`. Rewrite each hunk's `+start` to match
+  the index (old start + 1 + earlier selected net lines), or pure additions land
+  in the wrong place.
 
 ### Subagents
 
