@@ -34,6 +34,10 @@ check its box in the same commit.
 - [ ] Generate the compdump at build time instead of on first shell startup;
       requires matching the interactive `fpath`
       (`src/dot_config/shell/zsh/run_after_build.zsh`: "maybe dump first")
+- [ ] Measure shell startup with
+      [zsh-bench](https://github.com/romkatv/zsh-bench) (add it to `PATH` as an
+      external) before and after the `zsh-defer` and `fast-syntax-highlighting`
+      experiments
 - [ ] Evaluate the zsh4humans tips: tmux autostart, prompt at bottom, iTerm2
       shell integration, ssh teleportation, fzf tab repeat, recursive file
       completions, ZDOTDIR, Homebrew prefix (`README.md`: "zsh todos")
@@ -92,6 +96,9 @@ All in `src/dot_config/shell/zsh/keybinds.zsh`.
       use list menus")
 - [ ] In the zsh-autocomplete history menu, vicmd `j` inserts the selection
       ("vicmd k works, but j inserts selection")
+- [ ] Move the zsh-autocomplete-only widgets (`up-line-or-search`,
+      `down-line-or-select`) into the plugin's config file and set plain
+      defaults here, so disabling the plugin doesn't break keybinds
 
 ### fzf
 
@@ -107,6 +114,11 @@ All in `src/dot_config/shell/fzf.sh`.
 - [ ] Add `.fdignore` and common excludes for find ("add fdignore")
 - [ ] Default bindings: ctrl-e toggles `--exact`, ctrl-r switches fd to rg
       ("default binding ctrl-e", "set a default binding (ctrl-r)")
+- [ ] Check whether `FZF_DEFAULT_COMMAND` ends up empty in the shell
+      ("FZF_DEFAULT_COMMAND")
+- [ ] Consider the ripgrep reload pattern from the fzf
+      [ADVANCED.md](https://github.com/junegunn/fzf/blob/master/ADVANCED.md#ripgrep-integration)
+      (search with `rg`, restart on change, open in vim)
 - [ ] Fix the ctrl-y copy binding ("ctrl-y:execute-silent")
 - [ ] Decide forgit vs custom completions ("use forgit or custom completions")
 - [ ] Share option vars with bind commands and aliases ("convenient way to also
@@ -128,6 +140,9 @@ All in `src/dot_config/shell/zsh/forgit.sh`.
 
 - [ ] Add p10k segments: ssh, root indicator; move vpn/load/mem/swap to tmux
       (`src/dot_config/shell/zsh/p10k.zsh`: "root indicator (sudo)")
+- [ ] Refresh `p10k.zsh` against the current upstream `p10k-rainbow.zsh`. The
+      config comes from a 2022 wizard run (see its header), and upstream has
+      added segments such as `chezmoi_shell`, `cpu_arch`, and `yazi`.
 
 ## Terminal and tmux
 
@@ -147,8 +162,11 @@ All in `src/dot_config/shell/zsh/forgit.sh`.
 ## Window management (macOS)
 
 - [ ] `focus_space` doesn't fully work (`src/dot_skhdrc`: "only focus_space
-      isn't fully working")
-- [ ] Set up stackline for yabai stacks (`src/dot_skhdrc`: "AdamWagner/stackline")
+      isn't fully working"). An old workaround that works with SIP enabled:
+      focus the target display with `yabai -m display --focus`, then send ctrl+N
+      to System Events with `osascript` (`key code` 18-29 for 1-0).
+- [ ] Set up stackline for yabai stacks (`src/dot_skhdrc`:
+      "AdamWagner/stackline")
 - [ ] Label displays and spaces per app; automate focusing a space's display
       (`src/dot_yabairc`: "label displays, spaces", "automate focus space's
       display")
@@ -176,6 +194,9 @@ All in `src/dot_config/shell/zsh/forgit.sh`.
       (`src/.chezmoiexternals/zsh-plugins.toml`: "try @latest instead")
 - [ ] Add a run-once script for mise `JAVA_HOME` integration on macOS
       (`src/dot_config/shell/profile.sh`: "enable mise java_home compatibility")
+- [ ] Install tinty as a chezmoi external and mark the `current_scheme` file
+      executable, then remove it from the `Brewfile` (`Brewfile`:
+      "tinted-theming/tinted/tinty")
 - [ ] Fix the tinty btop hook: BSD `sed -i`, quoting, `/` delimiter, chezmoi
       drift (`src/dot_config/tinted-theming/tinty/config.toml`: "fix this hook")
 - [ ] Check whether tinted-terminal is still needed with tinted-shell
@@ -198,7 +219,9 @@ use case").
       installer (`install.conf.yaml`: "Installing Xcode CLI tools", "Installing
       homebrew")
 - [ ] Run `brew bundle` when `Brewfile` changes (`install.conf.yaml`:
-      "Installing homebrew bundle")
+      "Installing homebrew bundle"). The `wip-brew-install-script` branch has a
+      draft `run_onchange_` template; its own notes say to use the `Brewfile`
+      instead of `packages.yaml`, and to upgrade only when the file changes.
 - [ ] Set macOS defaults: `ApplePressAndHoldEnabled false` (`install.conf.yaml`:
       "ApplePressAndHoldEnabled"; `README.md`: "manual settings")
 - [ ] Set the iTerm2 `PrefsCustomFolder` to `~/.config/iterm2`, then fix the
@@ -229,12 +252,19 @@ use case").
 
 ## Audits and Cleanup
 
-- [ ] **Audit stale branches.** List every local and remote branch with its last
-      commit date, ahead/behind count against `main`, and merge status. Delete
-      the obsolete ones. Finish and merge the rest, one session per branch.
 - [ ] **Reindent 4-space shell files.** `.editorconfig` sets 2 spaces for shell
       files, so the first Claude edit to an older file reindents the whole file.
       Run `shfmt -w` over them once in a separate commit.
+
+## Projects
+
+- [ ] **Publish the Vivaldi prefs tool.** The `vivaldi-prefs-2` branch has a
+      script that migrates Vivaldi preferences between machines
+      (`apps/vivaldi/prefs/`, last touched 2025-07). Update it for current
+      Vivaldi, test it, and publish it as its own GitHub repo. Filter the
+      history to `vivaldi/` and `apps/vivaldi/` first, because the branch also
+      has work commits. In the same session, harvest the old copyq, lazygit, and
+      Multitouch configs from the branch, then delete it.
 
 ## Docs
 
