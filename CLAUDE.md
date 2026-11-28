@@ -70,20 +70,20 @@ changes elsewhere in the repo.
 Shell configs are split so bash keeps a minimal but useful config alongside the
 primary zsh one. Files in `src/dot_config/shell/` that avoid zsh-specific syntax
 are shared by both shells; zsh-only config lives in `src/dot_config/shell/zsh/`.
-Most shared files are `.sh` with a `#!/usr/bin/env bash` shebang. Move
-anything without zsh-specific features into the shared files where reasonable.
-`env.sh` uses `#!/usr/bin/env sh` so it can in principle be sourced by any POSIX
-shell (not verified), so keep it POSIX-compatible.
+Most shared files are `.sh` with a `#!/usr/bin/env bash` shebang. Move anything
+without zsh-specific features into the shared files where reasonable. `env.sh`
+uses `#!/usr/bin/env sh` so it can in principle be sourced by any POSIX shell
+(not verified), so keep it POSIX-compatible.
 
 Startup flow:
 
 - zsh: `~/.zshenv` sources `env.sh`. `~/.zshrc` sources the generated
   `shell/zsh/gen/brew-shellenv.zsh`, then `shell/profile.sh`. The remaining zsh
-  config is loaded through the `$plugins` list in `zsh/plugins.zsh` (see
-  below). That list sources `zsh/*.zsh` files plus the shared `aliases.sh`;
+  config is loaded through the `$plugins` list in `zsh/plugins.zsh` (see below).
+  That list sources `zsh/*.zsh` files plus the shared `aliases.sh`;
   `zsh/fzf.zsh` sources the shared `fzf.sh`.
-- bash: `~/.bash_profile` sources `~/.bashrc`. `~/.bashrc` sources `env.sh`, runs
-  `brew shellenv`, sources `profile.sh`, then sets bash options and sources
+- bash: `~/.bash_profile` sources `~/.bashrc`. `~/.bashrc` sources `env.sh`,
+  runs `brew shellenv`, sources `profile.sh`, then sets bash options and sources
   `fzf.sh` and `aliases.sh`.
 - `shell/profile.sh` is shared by both shells. It loads `helpers.sh` (provides
   `log:debug`, `source:file`, `run:if-cmd`) and the tinty theme script, and sets
