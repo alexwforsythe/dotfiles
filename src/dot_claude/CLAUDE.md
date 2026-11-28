@@ -95,6 +95,10 @@ Prefer these over the traditional equivalents:
   run `git apply --cached --unidiff-zero`. Rewrite each hunk's `+start` to match
   the index (old start + 1 + earlier selected net lines), or pure additions land
   in the wrong place.
+- The sandbox blocks writes to `.git/config`. Run `git branch -d/-D`,
+  `git remote`, and `git config` writes with the sandbox disabled, or they
+  half-complete. Network git operations (`fetch`, `push`) also need it, because
+  SSH keys are unreadable inside the sandbox.
 
 ### Subagents
 

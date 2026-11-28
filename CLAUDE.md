@@ -46,6 +46,17 @@ working bootstrap code or edit it.
   rules, hooks, skills, agents). Editing it changes behavior for every project,
   not just this one.
 
+## Git remotes
+
+`origin` is public GitHub. `bitbucket` is the private mirror for anything that
+shouldn't be public (such as work-specific branches). Never push private
+branches to `origin`, and keep `main` identical on both remotes.
+
+## tmux
+
+Don't add tmux key bindings or shell aliases for tmux commands. The author's own
+tmux-which-key plugin exposes them through menus; add new commands there.
+
 ## Global tool changes
 
 Commit each change to a global tool (Brewfile entries, mise tools, externals) on
